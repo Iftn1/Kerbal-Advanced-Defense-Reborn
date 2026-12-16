@@ -1,4 +1,4 @@
-{
+﻿{
   "NAME"     : "Kerbal Advanced Defense Reborn",
   "DOWNLOAD" : "https://github.com/Iftn1/Kerbal-Advanced-Defense-Reborn/releases",
   "URL"      : "https://raw.githubusercontent.com/Iftn1/Kerbal-Advanced-Defense-Reborn/master/KerbalAdvancedDefenseReborn/KerbalAdvancedDefenseReborn.version",
@@ -8,7 +8,7 @@
   },
   "VERSION" : {
     "MAJOR" : 0,
-    "MINOR" : 6,
+    "MINOR" : 7,
     "PATCH" : 0,
     "BUILD" : 0
   },
