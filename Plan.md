@@ -52,6 +52,7 @@
 
 ## Surface-to-Surface | Anti-tank
 
+- 🟩Type 302 ATGM         -🟢Completed, feedback needed
 - 🟥9K79_Tochka         -🔴Model reset, data reset
 - 🟥RW61_380mm          -🔴Model reset, data reset
 - 🟥9K72/SS-1           -🔵
@@ -75,6 +76,9 @@
 
 - 🟩CM-102              -🟢Completed, feedback needed
 - 🟩Kh-58U              -🟢Completed, feedback needed
+- 🟥Kh-25MPU            -🔵
+- 🟥Kh-25MP             -🔵
+- 🟥Kh-27PS             -🔵
 - 🟥AIM-9C|AGM-122A     -🟡
 
 ## Air-to-Ground
@@ -140,14 +144,14 @@
 - 🟥R-33                -🔵
 - 🟥R-33S               -🔵
 
-- 🟥R-27R               -🔵
-- 🟥R-27T               -🔵
-- 🟥R-27P               -🔵
-- 🟥R-27A               -🔵
-- 🟥R-27ER              -🔵
-- 🟥R-27ET              -🔵
-- 🟥R-27EP              -🔵
-- 🟥R-27EA              -🔵
+- 🟥R-27R               -🟡
+- 🟥R-27T               -🟡
+- 🟥R-27P               -🟡
+- 🟥R-27A               -🟡
+- 🟥R-27ER              -🟡
+- 🟥R-27ET              -🟡
+- 🟥R-27EP              -🟡
+- 🟥R-27EA              -🟡
 
 - 🟩R-23R               -🟢Completed, feedback needed
 - 🟩R-23T               -🟢Completed, feedback needed
@@ -187,10 +191,17 @@
 
 ## Bombs
 
+- 🟩AN-Mk 1 AP            -🟢Completed, feedback needed
+- 🟩Fritz X               -🟢Completed, feedback needed
+- 🟩Tallboy 12,000 lb     -🟢Completed, feedback needed
+- 🟩Type 99 No.80 Mk5     -🟢Completed, feedback needed
+- 🟩Mk 83 1,000 lb        -🟢Completed, feedback needed
+- 🟩Aerial Flare Bomb     -🟢Completed, feedback needed
 - 🟥AGM-62A             -🔵
 
 ## NuclearBomb|Warhead
 
+- 🟩RDS-220|Tsar 100MT   -🟢Completed, feedback needed
 - 🟩B-61(5kT)           -🟢Completed, feedback needed
 - 🟩RN28(5kT)           -🟢Completed, feedback needed
 - 🟥狂飙一号|Kuangbiao-1 -🔵
@@ -219,23 +230,94 @@
 
 ## Gun | machine gun | Turret | Shells
 
+- 🟩10cm/65 Type 98        -🟢Completed, feedback needed
+- 🟩10.5cm SK C/33        -🟢Completed, feedback needed
+- 🟩3"/50 Mark 21         -🟢Completed, feedback needed
+- 🟩90mm/50 Ansaldo 1938  -🟢Completed, feedback needed
+- 🟩2cm Flakvierling 38   -🟢Completed, feedback needed
+- 🟩Oerlikon 20mm Mk20    -🟢Completed, feedback needed
+- 🟩Type 96 25mm Triple   -🟢Completed, feedback needed
+- 🟩Breda 37/54 M1939     -🟢Completed, feedback needed
+- 🟩3.7cm SK C/30 Twin    -🟢Completed, feedback needed
+- 🟩Bofors 40mm Mk I      -🟢Completed, feedback needed
+- 🟩Bofors 40mm Mk 4 Quad -🟢Completed, feedback needed
+- 🟩M2HB Twin             -🟢Completed, feedback needed
+- 🟩37mm/67 66-K          -🟢Completed, feedback needed
+- 🟩DShK 1938             -🟢Completed, feedback needed
+- 🟩QF 2-pounder Mk VIA   -🟢Completed, feedback needed
+- 🟩14"/45 Vickers Twin   -🟢Completed, feedback needed
+- 🟩380mm/45 Mle 1935     -🟢Completed, feedback needed
+- 🟩38cm SK C/34          -🟢Completed, feedback needed
+- 🟩381mm/50 Ansaldo 1934 -🟢Completed, feedback needed
+- 🟩16"/50 Mk 7           -🟢Completed, feedback needed
+- 🟩41cm/45 3rd Year      -🟢Completed, feedback needed
+- 🟩46cm/45 Type 94       -🟢Completed, feedback needed
+- 🟩BL 14"/45 Mk VII      -🟢Completed, feedback needed
+- 🟩BL 15"/42 Mk I        -🟢Completed, feedback needed
+- 🟩BL 16"/45 Mk I        -🟢Completed, feedback needed
+- 🟩28cm SK C/28          -🟢Completed, feedback needed
+- 🟩180mm/57 B-1-P        -🟢Completed, feedback needed
+- 🟩20.3cm/50 No.3        -🟢Completed, feedback needed
+- 🟩20.3cm SK C/34        -🟢Completed, feedback needed
+- 🟩8"/55 Mk 16           -🟢Completed, feedback needed
+- 🟩12"/50 Mk 8           -🟢Completed, feedback needed
+- 🟩10.5cm SK L/40        -🟢Completed, feedback needed
+- 🟩14cm/50 3rd Year      -🟢Completed, feedback needed
+- 🟩6"/47 Mk 16           -🟢Completed, feedback needed
+- 🟩15.5cm/60 3rd Year    -🟢Completed, feedback needed
+- 🟩BL 6"/50 Mk XXI       -🟢Completed, feedback needed
+- 🟩Kiangnan 152mm        -🟢Completed, feedback needed
+- 🟩5"/38 Mk 12 Mk30      -🟢Completed, feedback needed
+- 🟩12.7cm/50 Type 3      -🟢Completed, feedback needed
+- 🟩5"/38 Mk 12 Mk28      -🟢Completed, feedback needed
+- 🟩130mm B-2LM           -🟢Completed, feedback needed
+- 🟩138mm Mle 1929        -🟢Completed, feedback needed
+- 🟩QF 4.5"/45 Mk IV      -🟢Completed, feedback needed
+- 🟩14"/50 M1909 FortDrum -🟢Completed, feedback needed
+- 🟩ETM-1 Naval Magazine  -🟢Completed, feedback needed
+- 🟩1-01A Ammo Box        -🟢Completed, feedback needed
+- 🟩9x19mm Ammo Backpack  -🟢Completed, feedback needed
+- 🟩Sten Mk. II           -🟢Completed, feedback needed
+
 ## Vehicle Body
+
+- 🟩Fixed Flag Pole        -🟢Completed, feedback needed
 
 ## Torpedo
 
+- 🟩Type 93 Long Lance     -🟢Completed, feedback needed
+- 🟩Type 91 Mod 2         -🟢Completed, feedback needed
+- 🟩Mark XII (aerial)     -🟢Completed, feedback needed
+- 🟩Mark 15               -🟢Completed, feedback needed
+- 🟩Mark 14 quintuple     -🟢Completed, feedback needed
+- 🟩610mm quadruple       -🟢Completed, feedback needed
+
 ## Depth bomb | Mines
+
+- 🟩Depth Charge Mark 9   -🟢Completed, feedback needed
+- 🟩Type 3 Depth Charge   -🟢Completed, feedback needed
+- 🟩Depth Charge Rack     -🟢Completed, feedback needed
 
 ## Rocket | Rocket Pods
 
+- 🟩HVAR                  -🟢Completed, feedback needed
 - 🟩TinyTim             -🟢Completed, feedback needed
 
 ## Radars
 
+- 🟩P-40 Long Track radar -🟢Completed, feedback needed
+- 🟩Type 2 Mk2 Model1 Kai-2 -🟢Completed, feedback needed
+- 🟩FuMO 61 Hohentwiel U  -🟢Completed, feedback needed
+- 🟩Type 281 radar        -🟢Completed, feedback needed
+- 🟩Mark 25 FC radar      -🟢Completed, feedback needed
+- 🟩NRF-1 Naval RangeFinder -🟢Completed, feedback needed
 - 🟥RP-S radar          -🔵
 - 🟥RP-SM radar         -🔵
 
+- 🟥RP-9 radar          -🔵
 - 🟥RP-11 radar         -🔵
 - 🟥RP-15 radar         -🔵
+- 🟥RP-26 radar         -🔵
 - 🟥RP-26M radar        -🔵
 
 - 🟩RP-25 radar         -🟢Completed, feedback needed
