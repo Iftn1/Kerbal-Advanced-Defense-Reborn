@@ -40,9 +40,6 @@
 - 🟩RIM-24B Tartar      -🟢Completed, feedback needed
 - 🟩RIM-24C Tartar      -🟢Completed, feedback needed
 - 🟥FB-10A              -🔵
-- 🟥RIM-8               -🔵
-- 🟥RIM-24              -🔵
-- 🟥RIM-2               -🔵
 - 🟥S-75/SA-2           -🔵
 - 🟥S-25/SA-1           -🔵
 - 🟥CIM-10 Bomarc       -🔵
@@ -52,7 +49,7 @@
 
 ## Surface-to-Surface | Anti-tank
 
-- 🟩Type 302 ATGM         -🟢Completed, feedback needed
+- 🟩Type 302 ATGM       -🟢Completed, feedback needed
 - 🟥9K79_Tochka         -🔴Model reset, data reset
 - 🟥RW61_380mm          -🔴Model reset, data reset
 - 🟥9K72/SS-1           -🔵
@@ -84,11 +81,11 @@
 ## Air-to-Ground
 
 - 🟥AGM65G_Maverick     -🟡Model reset complete, data need test.
-- 🟥AGM179_JAGM         -🔴Model reset, data reset.
-- 🟥BlueArrow-11A       -🔴Model reset, data reset.
-- 🟥Brimstone           -🔴Model reset, data reset.
+- 🟥AGM179_JAGM         -🟡Model reset complete, data need test.
+- 🟥BlueArrow-11A       -🟡Model reset complete, data need test.
+- 🟥Brimstone           -🟡Model reset complete, data need test.
 - 🟥CM502KG             -🟡Model reset complete, data need test.
-- 🟥SpikeLR2            -🔴Model reset, data reset.
+- 🟥SpikeLR2            -🟡Model reset complete, data need test.
 
 ## Air-to-Air
 
@@ -197,11 +194,11 @@
 - 🟩Type 99 No.80 Mk5     -🟢Completed, feedback needed
 - 🟩Mk 83 1,000 lb        -🟢Completed, feedback needed
 - 🟩Aerial Flare Bomb     -🟢Completed, feedback needed
-- 🟥AGM-62A             -🔵
+- 🟥AGM-62A               -🔵
 
 ## NuclearBomb|Warhead
 
-- 🟩RDS-220|Tsar 100MT   -🟢Completed, feedback needed
+- 🟩RDS-220|Tsar 100MT  -🟢Completed, feedback needed
 - 🟩B-61(5kT)           -🟢Completed, feedback needed
 - 🟩RN28(5kT)           -🟢Completed, feedback needed
 - 🟥狂飙一号|Kuangbiao-1 -🔵
@@ -230,7 +227,7 @@
 
 ## Gun | machine gun | Turret | Shells
 
-- 🟩10cm/65 Type 98        -🟢Completed, feedback needed
+- 🟩10cm/65 Type 98       -🟢Completed, feedback needed
 - 🟩10.5cm SK C/33        -🟢Completed, feedback needed
 - 🟩3"/50 Mark 21         -🟢Completed, feedback needed
 - 🟩90mm/50 Ansaldo 1938  -🟢Completed, feedback needed
