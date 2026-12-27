@@ -302,12 +302,13 @@
 
 ## Radars
 
-- 🟩P-40 Long Track radar -🟢Completed, feedback needed
 - 🟩Type 2 Mk2 Model1 Kai-2 -🟢Completed, feedback needed
 - 🟩FuMO 61 Hohentwiel U  -🟢Completed, feedback needed
 - 🟩Type 281 radar        -🟢Completed, feedback needed
 - 🟩Mark 25 FC radar      -🟢Completed, feedback needed
 - 🟩NRF-1 Naval RangeFinder -🟢Completed, feedback needed
+- 🟩AN/MPQ-53           -🟢Completed, feedback needed
+- 🟩9S18M3              -🟢Completed, feedback needed
 - 🟥RP-S radar          -🔵
 - 🟥RP-SM radar         -🔵
 
