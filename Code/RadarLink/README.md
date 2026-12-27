@@ -1,8 +1,16 @@
-﻿# KAD RadarLink
+# KAD RadarLink
 
-Click a radar contact in the BDA+ window. If the normal lock attempt fails, RadarLink can turn one idle directional radar on the active vessel towards an out-of-sector contact and retry through BDA+. Click the same contact to cancel. Only one manual acquisition runs at a time. Once a lock succeeds BDA+ handles tracking.
+Click a radar contact in the BDA+ window. If the normal lock attempt fails, RadarLink can turn one idle directional radar on the active vessel towards an out-of-sector contact and retry through BDA+. Click the same contact to cancel. Only one manual acquisition runs at a time. On the active vessel, each enabled mount follows its own single BDA+ lock, including a direct lock. With multiple simultaneous locks the mount holds its orientation until one remains. Losing the lock ends following. Set followLockedTarget = false on KADRadarLink or KADRadarServo for acquisition only.
 
-## Part setup
+## Breaking Ground servo mounts
+
+Attach a motorized rotation servo to the vessel. Fit one directional BDA+ radar on its moving side. Structural parts and one optional motorized pitch hinge can sit between them. Start with a horizontal servo and a forward-facing radar. Leave the BDA+ turret ID at zero on a dedicated radar mount. Unlock both motors and enable Radar Link on the rotation servo in the editor or in flight.
+
+The switch defaults to off. The nearest rotation servo in the parent chain owns the radar. A named radar sensor takes priority over the part transform. Radars with an internal KADRadarLink are excluded. Use separate mounts for weapons and radars.
+
+Click a contact outside the radar sector. BDA+ tries first. If it cannot lock, the servo turns using its own speed and limits. The acquisition timer ends on lock. The servo and optional pitch hinge then follow the contact until unlock or loss of control. Manual and weapon control take precedence. The patch enables contacts from existing BDA+ links and sets a 15 second timeout. Install Patches/KAD_RadarServo.cfg alongside the DLL and localization file.
+
+## Built-in pivot setup
 
 Add a sibling MODULE alongside ModuleRadar in the same PART. This example uses the KADR MPQ-53 model.
 
