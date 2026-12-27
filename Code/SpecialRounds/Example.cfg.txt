@@ -1,0 +1,12 @@
+﻿// Optional test. Replaces the existing KAD 5-inch US Common Mk32 round during the test.
+// Enable only one line for separate tests, or combine effects.
+@BULLET[KAD_Naval_5inchCommonMk32]:AFTER[KerbalAdvancedDefenseReborn]
+{
+    %smoke = True
+    %illumination = False
+    %countermeasure = False
+    %flare = False
+    %chaff = False
+    // %deployTime = 1.5
+}
+
