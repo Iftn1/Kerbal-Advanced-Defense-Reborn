@@ -40,9 +40,6 @@
 - 🟩RIM-24B Tartar      -🟢Completed, feedback needed
 - 🟩RIM-24C Tartar      -🟢Completed, feedback needed
 - 🟥FB-10A              -🔵
-- 🟥RIM-8               -🔵
-- 🟥RIM-24              -🔵
-- 🟥RIM-2               -🔵
 - 🟥S-75/SA-2           -🔵
 - 🟥S-25/SA-1           -🔵
 - 🟥CIM-10 Bomarc       -🔵
