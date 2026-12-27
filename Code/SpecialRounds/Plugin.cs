@@ -5,8 +5,10 @@ using HarmonyLib;
 using UnityEngine;
 using BDArmory.Bullets;
 using BDArmory.Utils;
+using BDArmory.Weapons;
+using KSP.Localization;
 using Fuze=BDArmory.Bullets.PooledBullet.BulletFuzeTypes;
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 namespace KAD.SpecialRounds
 {
@@ -23,6 +25,16 @@ namespace KAD.SpecialRounds
         public void Start()
         {
             if(installed) return;
+            // Keep the UI patch independent of the special projectile hooks.
+            try
+            {
+                var names=new Harmony(Id+".AmmoNames");
+                var parser=AccessTools.DeclaredMethod(typeof(ModuleWeapon),"ParseAmmoStats",Type.EmptyTypes);
+                if(parser==null)throw new MissingMethodException("ModuleWeapon.ParseAmmoStats");
+                names.Patch(parser,postfix:new HarmonyMethod(typeof(Plugin),"ShowDisplayName"));
+                Debug.Log(Tag+"DisplayName enabled");
+            }
+            catch(Exception ex){Debug.LogError(Tag+"Ammo names unavailable: "+ex);}
             Harmony h=new Harmony(Id);
             try
             {
@@ -52,6 +64,19 @@ namespace KAD.SpecialRounds
                 Debug.Log(Tag+"Ready. Special BULLET definitions: "+rules.Count);
             }
             catch(Exception ex){h.UnpatchAll(Id);rules.Clear();Debug.LogError(Tag+ex);}
+        }
+        static void ShowDisplayName(ModuleWeapon __instance,BulletInfo ___bulletInfo)
+        {
+            if(__instance.eWeaponType!=ModuleWeapon.WeaponTypes.Ballistic || ___bulletInfo==null)return;
+            string label=___bulletInfo.DisplayName;
+            if(string.IsNullOrWhiteSpace(label))return;
+            if(label[0]=='#')
+            {
+                string translated;
+                if(!Localizer.TryGetStringByTag(label,out translated) || string.IsNullOrWhiteSpace(translated))return;
+                label=translated;
+            }
+            __instance.guiAmmoTypeString=label;
         }
         static void Hook(Harmony h,string method,string patch,bool after)
         {
