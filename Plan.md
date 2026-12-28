@@ -31,7 +31,8 @@ The square shows where a part or feature is available. The circle tracks its dev
 - 🟩Type 81 Tan-SAM     -🟢Completed, feedback needed
 - 🟩9M38M1 Buk          -🟢Completed, feedback needed
 - 🟩9M37M Strela-10     -🟢Completed, feedback needed
-- 🟥S-125|M-1           -🟡
+- 🟦M-1 Volna 4K90 (V-600, SA-N-1) -🟡Naval variant with blue-grey paint. Flight testing pending.
+- 🟦S-125 Neva 5V24 (V-600P, SA-3a) -🟡Land variant with olive paint. Flight testing pending.
 - 🟩RIM-2C Terrier      -🟢Completed, feedback needed
 - 🟩RIM-2D Terrier      -🟢Completed, feedback needed
 - 🟩RIM-2E Terrier      -🟢Completed, feedback needed
@@ -50,7 +51,7 @@ The square shows where a part or feature is available. The circle tracks its dev
 
 ## Surface-to-Surface | Anti-tank
 
-- 🟥Type 302 ATGM -⚪No part configuration found in either build. Verify availability.
+- 🟥Type 302 ATGM       -🔴Model reset, data reset
 - 🟥9K79_Tochka         -🔴Model reset, data reset
 - 🟥RW61_380mm          -🔴Model reset, data reset
 - 🟥9K72/SS-1           -🔵
@@ -81,7 +82,6 @@ The square shows where a part or feature is available. The circle tracks its dev
 
 ## Air-to-Ground
 
-The six missiles below shipped in V0.7.0. Their revised models and configurations on `dev` still need flight testing.
 
 - 🟦AGM-65G Maverick     -🟡Flight testing
 - 🟦AGM-179 JAGM-MR      -🟡Flight testing
