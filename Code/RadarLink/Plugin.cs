@@ -8,7 +8,7 @@ using KAD.RadarLink;
 using BDArmory.WeaponMounts;
 using Expansions.Serenity;
 using UnityEngine;
-[assembly: AssemblyVersion("0.4.0.0")]
+[assembly: AssemblyVersion("0.5.0.0")]
 
 public sealed class KADRadarLink : PartModule
 {
@@ -270,7 +270,7 @@ namespace KAD.RadarLink
 
         public void Start()
         {
-            active=this;
+            active=this; DualSweep.Install();
             if(installed)return;
             try
             {
@@ -458,4 +458,70 @@ namespace KAD.RadarLink
     }
 }
 
+
+
+// Opt in on a part containing one omnidirectional search radar.
+public sealed class KADDualRadar : PartModule
+{
+    [KSPField] public bool dualFace = true;
+}
+
+namespace KAD.RadarLink
+{
+    internal static class DualSweep
+    {
+        static bool installed;
+        static MethodInfo scan;
+        static readonly MethodInfo wrapper=AccessTools.Method(typeof(DualSweep),"ScanFaces");
+
+        internal static void Install()
+        {
+            if(installed)return;
+            try
+            {
+                var args=Array.ConvertAll(wrapper.GetParameters(),p=>p.ParameterType);
+                scan=AccessTools.DeclaredMethod(typeof(RadarUtils),"RadarUpdateScanLock",args);
+                if(scan==null || !scan.IsStatic || scan.ReturnType!=typeof(bool))
+                    throw new MissingMethodException("RadarUpdateScanLock signature changed");
+                var method=AccessTools.DeclaredMethod(typeof(ModuleRadar),"Scan",Type.EmptyTypes);
+                new Harmony("KAD.RadarLink.DualSweep").Patch(method,
+                    transpiler:new HarmonyMethod(typeof(DualSweep),"ReplaceScan"));
+                installed=true;
+                Debug.Log("[KADRadarLink] Dual-face search ready");
+            }
+            catch(Exception e){Debug.LogError("[KADRadarLink] Dual-face search unavailable: "+e);}
+        }
+
+        static IEnumerable<CodeInstruction> ReplaceScan(IEnumerable<CodeInstruction> input)
+        {
+            int count=0;
+            foreach(var op in input)
+            {
+                if(op.Calls(scan))
+                {
+                    op.operand=wrapper;
+                    count++;
+                }
+                yield return op;
+            }
+            if(count!=1)throw new InvalidOperationException("Unexpected search call count "+count);
+        }
+
+        // Keep the stock angle integrator, FX, EC cost and lock code untouched.
+        public static bool ScanFaces(BDArmory.Control.MissileFire manager,float az,float el,
+            float width,float height,ModuleRadar radar,bool locking,
+            ref BDArmory.Targeting.TargetSignatureData[] data,float persist)
+        {
+            bool front=RadarUtils.RadarUpdateScanLock(manager,az,el,width,height,radar,locking,ref data,persist);
+            if(locking || !radar || !radar.part || !radar.radarEnabled || !radar.canScan ||
+               !radar.omnidirectional || radar.canLock || width<=0 || width>=180f)return front;
+            var opt=radar.part.FindModuleImplementing<KADDualRadar>();
+            if(!opt || !opt.dualFace || !opt.isActiveAndEnabled)return front;
+            // In search mode BDA reports contacts directly. Do not short-circuit on a front hit.
+            float rear=((az+180f)%360f+360f)%360f;
+            bool back=RadarUtils.RadarUpdateScanLock(manager,rear,el,width,height,radar,false,ref data,persist);
+            return front || back;
+        }
+    }
+}
 

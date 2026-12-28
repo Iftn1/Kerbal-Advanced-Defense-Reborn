@@ -33,3 +33,17 @@ Add a sibling MODULE alongside ModuleRadar in the same PART. This example uses t
 - returnToStandby defaults to false. When enabled the pivot returns to its initial orientation after cancellation, timeout or release of the last lock.
 - allowLinkedContacts defaults to false. Enable it to accept contacts from active BDA+ radar links. Establish the link in BDA+ first. Only local pivots move. Existing BDA+ locks, including remote locks, take precedence.
 - No pitch drive, mechanical stops, automatic networking or AI targeting is added.
+
+## Dual-face surveillance
+
+Add this sibling module to a part with one omnidirectional search-only ModuleRadar (canScan = true and canLock = false).
+
+~~~cfg
+    MODULE
+    {
+        name = KADDualRadar
+        dualFace = true
+    }
+~~~
+
+Each normal search step also runs a second BDA+ search 180 degrees away using the same elevation, beam width, and detection settings. At 30 degrees per second the antenna completes one revolution in 12 seconds and sweeps a fixed bearing twice. The radar window still displays the stock sweep line. This adds another search pass per step on opted-in radars. Remove the module or set dualFace = false to restore single-face search.
