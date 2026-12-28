@@ -1,20 +1,21 @@
 # Plan
 
-## 🟥-Not included in the download package
+The square shows where a part or feature is available. The circle tracks its development status. This comparison uses the [V0.7.0 tag](https://github.com/Iftn1/Kerbal-Advanced-Defense-Reborn/tree/V0.7.0) as the release baseline.
 
-## 🟩-Currently included in the download package
+| Availability | Development status |
+| --- | --- |
+| 🟩 Included in V0.7.0 | 🟢 Complete, feedback welcome |
+| 🟦 Added on `dev` since V0.7.0 | 🟡 In progress or awaiting testing |
+| 🟥 Outside both builds | 🔵 Planned |
+| | 🔴 Blocked or needs a rework |
+| | ⚪ Unknown or untested |
 
-### 🔴-This indicates a serious problem, has not started, or has failed
+## Plugin testing
 
-### 🟡-Indicates in progress, with warnings, or under testing
-
-### 🟢-This indicates completion, excellent performance, or passing
-
-### 🔵-Indicating the plan
-
-### ⚪-This indicates unknown, untested, or no data
-
-----
+- 🟦 [RadarLink](Code/RadarLink/README.md) — 🟡 Check manual acquisition and single-target following on the AN/MPQ-53 and 5N63S with local and linked contacts.
+- 🟦 Breaking Ground mounts — 🟡 Test the Radar Link switch on a rotation servo, with and without a pitch hinge.
+- 🟦 Dual-face search — 🟡 Verify that the 5N64S shows two opposite sweeps and that a single-face radar on the same vessel keeps one sweep.
+- 🟦 [Special rounds](Code/SpecialRounds/Example.cfg.txt) — 🟡 Check smoke, illumination and countermeasures on compatible naval guns and verify English and Chinese shell names.
 
 ## Surface-to-Air
 
@@ -49,7 +50,7 @@
 
 ## Surface-to-Surface | Anti-tank
 
-- 🟩Type 302 ATGM       -🟢Completed, feedback needed
+- 🟥Type 302 ATGM -⚪No part configuration found in either build. Verify availability.
 - 🟥9K79_Tochka         -🔴Model reset, data reset
 - 🟥RW61_380mm          -🔴Model reset, data reset
 - 🟥9K72/SS-1           -🔵
@@ -80,14 +81,19 @@
 
 ## Air-to-Ground
 
-- 🟥AGM65G_Maverick     -🟡Model reset complete, data need test.
-- 🟥AGM179_JAGM         -🟡Model reset complete, data need test.
-- 🟥BlueArrow-11A       -🟡Model reset complete, data need test.
-- 🟥Brimstone           -🟡Model reset complete, data need test.
-- 🟥CM502KG             -🟡Model reset complete, data need test.
-- 🟥SpikeLR2            -🟡Model reset complete, data need test.
+The six missiles below shipped in V0.7.0. Their revised models and configurations on `dev` still need flight testing.
+
+- 🟦AGM-65G Maverick     -🟡Flight testing
+- 🟦AGM-179 JAGM-MR      -🟡Flight testing
+- 🟦BA-11A Blue Arrow    -🟡Flight testing
+- 🟦Brimstone            -🟡Flight testing
+- 🟦CM-502KG             -🟡Flight testing
+- 🟦Spike LR II          -🟡Flight testing
 
 ## Air-to-Air
+
+- 🟦PW-C Pye Wacket (conventional) -🟡Flight testing
+- 🟦PW-N Pye Wacket (nuclear) -🟡Flight testing
 
 - 🟩PL-5EII             -🟢Completed, feedback needed
 - 🟩Super 530D          -🟢Completed, feedback needed
@@ -192,7 +198,7 @@
 - 🟩Fritz X               -🟢Completed, feedback needed
 - 🟩Tallboy 12,000 lb     -🟢Completed, feedback needed
 - 🟩Type 99 No.80 Mk5     -🟢Completed, feedback needed
-- 🟩Mk 83 1,000 lb        -🟢Completed, feedback needed
+- 🟥Mk 83 1,000 lb        -🔵
 - 🟩Aerial Flare Bomb     -🟢Completed, feedback needed
 - 🟥AGM-62A               -🔵
 
@@ -223,7 +229,7 @@
 ## Missile Launchers
 
 - 🟩B-187               -🟢Completed, feedback needed
-- 🟥ZIF-101             -🟡
+- 🟥ZIF-101             -🔵
 
 ## Gun | machine gun | Turret | Shells
 
@@ -278,11 +284,11 @@
 
 ## Vehicle Body
 
-- 🟩Fixed Flag Pole        -🟢Completed, feedback needed
+- 🟩Fixed Flag Pole       -🟢Completed, feedback needed
 
 ## Torpedo
 
-- 🟩Type 93 Long Lance     -🟢Completed, feedback needed
+- 🟩Type 93 Long Lance    -🟢Completed, feedback needed
 - 🟩Type 91 Mod 2         -🟢Completed, feedback needed
 - 🟩Mark XII (aerial)     -🟢Completed, feedback needed
 - 🟩Mark 15               -🟢Completed, feedback needed
@@ -298,17 +304,25 @@
 ## Rocket | Rocket Pods
 
 - 🟩HVAR                  -🟢Completed, feedback needed
-- 🟩TinyTim             -🟢Completed, feedback needed
+- 🟩TinyTim               -🟢Completed, feedback needed
+
+## Lasers
+
+- 🟦LY-1 Liaoyuan-1 naval laser -🟢Completed, feedback needed
 
 ## Radars
+
+- 🟦5N63S Flap Lid B -🟢Completed, feedback needed
+- 🟦5N64S Big Bird -🟢Completed, feedback needed
+- 🟦AN/TPS-59(V)3 -🟢Completed, feedback needed
+- 🟦AN/MPQ-53 -🟢RadarLink supported, feedback welcome
+- 🟦9S18M3 Buk -🟢Search radar, feedback welcome
 
 - 🟩Type 2 Mk2 Model1 Kai-2 -🟢Completed, feedback needed
 - 🟩FuMO 61 Hohentwiel U  -🟢Completed, feedback needed
 - 🟩Type 281 radar        -🟢Completed, feedback needed
 - 🟩Mark 25 FC radar      -🟢Completed, feedback needed
 - 🟩NRF-1 Naval RangeFinder -🟢Completed, feedback needed
-- 🟩AN/MPQ-53           -🟢Completed, feedback needed
-- 🟩9S18M3              -🟢Completed, feedback needed
 - 🟥RP-S radar          -🔵
 - 🟥RP-SM radar         -🔵
 
@@ -338,8 +352,8 @@
 - 🟩TP-26Sh1 IRST       -🟢Completed, feedback needed
 - 🟩8TK IRST            -🟢Completed, feedback needed
 
-## Engines
+## Future categories
 
-## Missile racks
-
-## Anti-Satellite | Space Warfare Content
+- Engines
+- Missile racks
+- Anti-satellite and space warfare equipment
