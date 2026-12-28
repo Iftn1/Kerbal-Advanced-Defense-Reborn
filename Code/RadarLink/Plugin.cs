@@ -8,7 +8,7 @@ using KAD.RadarLink;
 using BDArmory.WeaponMounts;
 using Expansions.Serenity;
 using UnityEngine;
-[assembly: AssemblyVersion("0.5.0.0")]
+[assembly: AssemblyVersion("0.5.1.0")]
 
 public sealed class KADRadarLink : PartModule
 {
@@ -487,7 +487,7 @@ namespace KAD.RadarLink
                 new Harmony("KAD.RadarLink.DualSweep").Patch(method,
                     transpiler:new HarmonyMethod(typeof(DualSweep),"ReplaceScan"));
                 installed=true;
-                Debug.Log("[KADRadarLink] Dual-face search ready");
+                Debug.Log("[KADRadarLink] Dual-face search ready"); DualSweepDisplay.Install();
             }
             catch(Exception e){Debug.LogError("[KADRadarLink] Dual-face search unavailable: "+e);}
         }
@@ -508,15 +508,19 @@ namespace KAD.RadarLink
         }
 
         // Keep the stock angle integrator, FX, EC cost and lock code untouched.
+        internal static bool Enabled(ModuleRadar radar)
+        {
+            if(!radar || !radar.part || !radar.radarEnabled || !radar.canScan ||
+               !radar.omnidirectional || radar.canLock)return false;
+            var opt=radar.part.FindModuleImplementing<KADDualRadar>();
+            return opt && opt.dualFace && opt.isActiveAndEnabled;
+        }
         public static bool ScanFaces(BDArmory.Control.MissileFire manager,float az,float el,
             float width,float height,ModuleRadar radar,bool locking,
             ref BDArmory.Targeting.TargetSignatureData[] data,float persist)
         {
             bool front=RadarUtils.RadarUpdateScanLock(manager,az,el,width,height,radar,locking,ref data,persist);
-            if(locking || !radar || !radar.part || !radar.radarEnabled || !radar.canScan ||
-               !radar.omnidirectional || radar.canLock || width<=0 || width>=180f)return front;
-            var opt=radar.part.FindModuleImplementing<KADDualRadar>();
-            if(!opt || !opt.dualFace || !opt.isActiveAndEnabled)return front;
+            if(locking || width<=0 || width>=180f || !Enabled(radar))return front;
             // In search mode BDA reports contacts directly. Do not short-circuit on a front hit.
             float rear=((az+180f)%360f+360f)%360f;
             bool back=RadarUtils.RadarUpdateScanLock(manager,rear,el,width,height,radar,false,ref data,persist);
@@ -525,3 +529,90 @@ namespace KAD.RadarLink
     }
 }
 
+
+namespace KAD.RadarLink
+{
+    internal static class DualSweepDisplay
+    {
+        static bool installed;
+        internal static void Install()
+        {
+            if(installed)return;
+            try
+            {
+                var window=AccessTools.DeclaredMethod(typeof(VesselRadarData),"WindowRadar",new[]{typeof(int)});
+                new Harmony("KAD.RadarLink.DualDisplay").Patch(window,
+                    transpiler:new HarmonyMethod(typeof(DualSweepDisplay),"RepeatSweep"));
+                installed=true;
+                Debug.Log("[KADRadarLink] Dual-face display ready");
+            }
+            catch(Exception e){Debug.LogError("[KADRadarLink] Dual-face display unavailable: "+e);}
+        }
+
+        // Match the compact radar slots in UpdateGUIData. Remote contacts and
+        // non-scanning modules do not occupy slots. IRST uses a separate loop.
+        public static bool ShowRear(VesselRadarData owner,List<ModuleRadar> radars,int slot)
+        {
+            if(radars==null || slot<0)return false;
+            foreach(var r in radars)
+            {
+                if(!r || !r.gameObject || !r.canScan || r.vessel!=owner.vessel)continue;
+                if(slot--!=0)continue;
+                return DualSweep.Enabled(r);
+            }
+            return false;
+        }
+
+        // Repeat just the stock omni sweep body, including its matrix restore.
+        // Keep the original angle array, GUI scale, pivot and FOV markers intact.
+        static IEnumerable<CodeInstruction> RepeatSweep(IEnumerable<CodeInstruction> input,ILGenerator generator)
+        {
+            var code=new List<CodeInstruction>(input);
+            Type type=typeof(VesselRadarData);
+            var fill=AccessTools.Field(type,"guiFillScanR");
+            var angles=AccessTools.Field(type,"radarCurrAngleArr");
+            var sources=AccessTools.Field(type,"availableRadars");
+            int end=-1,read=-1;
+            int split=code.FindIndex(c=>c.LoadsField(fill));
+            if(split>=0)
+            {
+                read=code.FindLastIndex(split,c=>c.LoadsField(angles));
+                end=code.FindIndex(split,c=>c.Calls(AccessTools.PropertySetter(typeof(GUI),"matrix")));
+            }
+            if(read<1 || end<=split || end+1>=code.Count ||
+               code[read-1].opcode!=OpCodes.Ldarg_0 || !code[read+1].IsLdloc() ||
+               code[read+2].opcode!=OpCodes.Ldelem_R4 || sources==null ||
+               !code.GetRange(read,split-read).Exists(c=>c.operand is MethodInfo && ((MethodInfo)c.operand).Name=="RotateAroundPivot"))
+                throw new InvalidOperationException("Unrecognized BDA radar sweep layout");
+            var again=generator.DefineLabel();
+            var done=generator.DefineLabel();
+            var rear=generator.DeclareLocal(typeof(bool));
+            code[read+3].labels.Add(again);
+            code[end+1].labels.Add(done);
+            for(int i=0;i<code.Count;i++)
+            {
+                yield return code[i];
+                if(i==read+2)
+                {
+                    yield return new CodeInstruction(OpCodes.Ldc_I4_0);
+                    yield return new CodeInstruction(OpCodes.Stloc,rear);
+                }
+                if(i!=end)continue;
+                yield return new CodeInstruction(OpCodes.Ldloc,rear);
+                yield return new CodeInstruction(OpCodes.Brtrue,done);
+                yield return new CodeInstruction(OpCodes.Ldarg_0);
+                yield return new CodeInstruction(OpCodes.Ldarg_0);
+                yield return new CodeInstruction(OpCodes.Ldfld,sources);
+                yield return code[read+1].Clone();
+                yield return new CodeInstruction(OpCodes.Call,AccessTools.Method(typeof(DualSweepDisplay),"ShowRear"));
+                yield return new CodeInstruction(OpCodes.Brfalse,done);
+                yield return new CodeInstruction(OpCodes.Ldc_I4_1);
+                yield return new CodeInstruction(OpCodes.Stloc,rear);
+                for(int k=read-1;k<=read+2;k++)yield return code[k].Clone();
+                yield return new CodeInstruction(OpCodes.Ldc_R4,180f);
+                yield return new CodeInstruction(OpCodes.Add);
+                yield return new CodeInstruction(OpCodes.Br,again);
+            }
+        }
+    }
+}

@@ -46,4 +46,4 @@ Add this sibling module to a part with one omnidirectional search-only ModuleRad
     }
 ~~~
 
-Each normal search step also runs a second BDA+ search 180 degrees away using the same elevation, beam width, and detection settings. At 30 degrees per second the antenna completes one revolution in 12 seconds and sweeps a fixed bearing twice. The radar window still displays the stock sweep line. This adds another search pass per step on opted-in radars. Remove the module or set dualFace = false to restore single-face search.
+Each normal search step also runs a second BDA+ search 180 degrees away using the same elevation, beam width, and detection settings. At 30 degrees per second the antenna completes one revolution in 12 seconds and sweeps a fixed bearing twice. The circular radar display draws both sweeps 180 degrees apart using the stock texture or thin lines. Remote data links share contacts only. This adds another search pass per step on opted-in radars. Remove the module or set dualFace = false to restore single-face search.
