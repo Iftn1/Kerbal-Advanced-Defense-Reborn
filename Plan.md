@@ -13,6 +13,7 @@ The square shows where a part or feature is available. The circle tracks its dev
 ## Plugin testing
 
 - 🟦 [RadarLink](Code/RadarLink/README.md) — 🟡 Check manual acquisition and single-target following on the AN/MPQ-53 and 5N63S with local and linked contacts.
+- 🟦 Naval RadarLink — 🟡 Select an AN/SPS-49(V) contact outside the AN/SPG-55 sector and verify that the director turns, locks and follows the target.
 - 🟦 Breaking Ground mounts — 🟡 Test the Radar Link switch on a rotation servo, with and without a pitch hinge.
 - 🟦 Dual-face search — 🟡 Verify that the 5N64S shows two opposite sweeps and that a single-face radar on the same vessel keeps one sweep.
 - 🟦 [Special rounds](Code/SpecialRounds/Example.cfg.txt) — 🟡 Check smoke, illumination and countermeasures on compatible naval guns and verify English and Chinese shell names.
@@ -314,6 +315,8 @@ The square shows where a part or feature is available. The circle tracks its dev
 
 - 🟦5N63S Flap Lid B -🟢Completed, feedback needed
 - 🟦5N64S Big Bird -🟢Completed, feedback needed
+- 🟦AN/SPS-49(V) -🟡Long-range air search, awaiting in-game testing
+- 🟦AN/SPG-55 -🟡Tracking and illumination, awaiting RadarLink testing
 - 🟦AN/TPS-59(V)3 -🟢Completed, feedback needed
 - 🟦AN/MPQ-53 -🟢RadarLink supported, feedback welcome
 - 🟦9S18M3 Buk -🟢Search radar, feedback welcome
