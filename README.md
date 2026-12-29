@@ -70,6 +70,10 @@ For a custom mount, put a directional radar on a Breaking Ground rotation servo 
 
 [Watch the radar demonstration](gallery/Demonstration%20of%20Radar%20Linkage%20Functionality.gif) · [Mount setup and configuration](Code/RadarLink/README.md)
 
+### Haiyang Shan Railgun
+
+Select **HYS-936** in the BDA+ weapon manager to fire blue-white tracer rounds. This experimental turret uses fictional performance settings. It carries 24 rounds, but its 3,000 EC battery powers only six shots at 500 EC each. Add a generator or extra batteries for sustained fire.
+
 ### Special rounds
 
 - Compatible naval guns can fire smoke, illumination and countermeasure rounds. The ammunition selector shows localized shell names. See the [example configuration](Code/SpecialRounds/Example.cfg.txt) for the available effects.
@@ -151,6 +155,12 @@ For a custom mount, put a directional radar on a Breaking Ground rotation servo 
 
 | B-187 M-11 Shtorm |  |  |  |  |  |  |  |
 |---|---|---|---|---|---|---|---|
+
+### Naval Guns — Experimental
+
+| Mount | Ammunition | Resource |
+| --- | --- | --- |
+| [Haiyang Shan Railgun](KerbalAdvancedDefenseReborn/Parts/Guns/HaiyangShan_EMRG) | [HYS-936 APHE](KerbalAdvancedDefenseReborn/BulletDefs/KAD_HaiyangShan.cfg) | `203Shells` |
 
 ### Naval Guns — Battleship (BB)
 

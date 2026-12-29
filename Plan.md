@@ -234,6 +234,8 @@ The square shows where a part or feature is available. The circle tracks its dev
 
 ## Gun | machine gun | Turret | Shells
 
+- 🟦 Haiyang Shan Railgun (HYS-936) — 🟡 Test turret movement, APHE firing and power draw with and without a generator.
+
 - 🟩10cm/65 Type 98       -🟢Completed, feedback needed
 - 🟩10.5cm SK C/33        -🟢Completed, feedback needed
 - 🟩3"/50 Mark 21         -🟢Completed, feedback needed
