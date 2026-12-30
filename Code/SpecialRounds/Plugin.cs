@@ -8,7 +8,7 @@ using BDArmory.Utils;
 using BDArmory.Weapons;
 using KSP.Localization;
 using Fuze=BDArmory.Bullets.PooledBullet.BulletFuzeTypes;
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.1.0")]
 
 namespace KAD.SpecialRounds
 {
@@ -18,7 +18,7 @@ namespace KAD.SpecialRounds
         const string Id="KAD.SpecialRounds";
         internal const string Tag="[KADSpecialRounds] ";
         static readonly Dictionary<string,Rule> rules=new Dictionary<string,Rule>(StringComparer.Ordinal);
-        struct Shot { internal Payload effects; internal float delay; }
+        struct Shot { internal Rule rule; internal Payload effects; internal float delay; }
         static readonly Dictionary<PooledBullet,Shot> shots=new Dictionary<PooledBullet,Shot>();
         static bool installed;
         static Func<Part,bool> ignored;
@@ -92,7 +92,7 @@ namespace KAD.SpecialRounds
             Rule r;
             if(b.bullet==null||b.bullet.name==null||!rules.TryGetValue(b.bullet.name,out r))return;
             var timed=b.fuzeType==Fuze.Timed||b.fuzeType==Fuze.Flak;
-            shots[b]=new Shot{effects=r.effects,delay=r.Delay(timed,b.timeToDetonation)};
+            shots[b]=new Shot{rule=r,effects=r.effects,delay=r.Delay(timed,b.timeToDetonation)};
             // Only mutate this pooled shot. FireBullet resets these fields before reuse.
             b.nuclear=b.beehive=b.incendiary=b.EMP=false;
             b.HEType=PooledBullet.PooledBulletTypes.Slug;
@@ -105,7 +105,7 @@ namespace KAD.SpecialRounds
         {
             if(!shots.Remove(b))return;
             b.hasDetonated=true;
-            Effects.Spawn(shot.effects,pos,b.sourceVessel,ground);
+            Effects.Spawn(shot.effects,pos,b.sourceVessel,ground,shot.rule);
         }
         static bool Impact(PooledBullet __instance,BulletHit __0,ref bool __result)
         {

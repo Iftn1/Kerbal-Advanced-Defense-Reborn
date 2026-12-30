@@ -70,6 +70,12 @@ For a custom mount, put a directional radar on a Breaking Ground rotation servo 
 
 [Watch the radar demonstration](gallery/Demonstration%20of%20Radar%20Linkage%20Functionality.gif) · [Mount setup and configuration](Code/RadarLink/README.md)
 
+### GML Mk 7 and BA-11A
+
+The [GML Mk 7](KerbalAdvancedDefenseReborn/Parts/Turrets/Mk7_Talos) carries two Talos missiles. Snap the top node of a RIM-8A or RIM-8B to the underside of each arm. Both arms turn and elevate together.
+
+The rebuilt [BA-11A Blue Arrow](KerbalAdvancedDefenseReborn/Parts/AirToGround/BA11A) has a blue band, a glossy optical dome and markings on both sides. Its attachment node and flight settings are unchanged.
+
 ### Haiyang Shan Railgun
 
 Select **HYS-936** in the BDA+ weapon manager to fire blue-white tracer rounds. This experimental turret uses fictional performance settings. It carries 24 rounds, but its 3,000 EC battery powers only six shots at 500 EC each. Add a generator or extra batteries for sustained fire.
@@ -77,6 +83,10 @@ Select **HYS-936** in the BDA+ weapon manager to fire blue-white tracer rounds. 
 ### Special rounds
 
 - Compatible naval guns can fire smoke, illumination and countermeasure rounds. The ammunition selector shows localized shell names. See the [example configuration](Code/SpecialRounds/Example.cfg.txt) for the available effects.
+
+### SkyBloom-16 fireworks
+
+Mount the [SkyBloom-16](KerbalAdvancedDefenseReborn/Parts/Guns/SkyBloom16) with its tubes pointing up. Select **SkyBloom-16** in the BDA+ weapon manager and hold fire to launch all 16 shots. Each burst picks one of ten shapes at random. See [Special Rounds](Code/SpecialRounds/README.md) to choose a fixed shape or color.
 
 ## Notes
 
@@ -109,7 +119,7 @@ Select **HYS-936** in the BDA+ weapon manager to fire blue-white tracer rounds. 
 | Category | Weapons |
 | --- | --- |
 | Anti-Radiation | CM-102, Kh-58U |
-| AGM | AGM-65G Maverick, AGM-179 JAGM-MR, Brimstone, BA-11A, CM-502KG, Spike LR II |
+| AGM | AGM-65G Maverick, AGM-179 JAGM-MR, Brimstone, BA-11A Blue Arrow, CM-502KG, Spike LR II |
 | Guided Bomb | Fritz X |
 | Unguided Bomb | AN-Mk 1 AP, Type 99 No.80 Mk 5, Tallboy 12,000 lb, Aerial Flare Bomb |
 | Rocket | HVAR, Tiny Tim |
@@ -153,8 +163,14 @@ Select **HYS-936** in the BDA+ weapon manager to fire blue-white tracer rounds. 
 
 ### Missile Launchers
 
-| B-187 M-11 Shtorm |  |  |  |  |  |  |  |
+| B-187 M-11 Shtorm | GML Mk 7 Talos |  |  |  |  |  |  |
 |---|---|---|---|---|---|---|---|
+
+### Fireworks
+
+| Launcher | Ammunition | Capacity |
+| --- | --- | --- |
+| SkyBloom-16 | Festival Star | 16 shots |
 
 ### Naval Guns — Experimental
 

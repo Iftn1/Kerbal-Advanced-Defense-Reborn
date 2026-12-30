@@ -17,6 +17,7 @@ The square shows where a part or feature is available. The circle tracks its dev
 - 🟦 Breaking Ground mounts — 🟡 Test the Radar Link switch on a rotation servo, with and without a pitch hinge.
 - 🟦 Dual-face search — 🟡 Verify that the 5N64S shows two opposite sweeps and that a single-face radar on the same vessel keeps one sweep.
 - 🟦 [Special rounds](Code/SpecialRounds/Example.cfg.txt) — 🟡 Check smoke, illumination and countermeasures on compatible naval guns and verify English and Chinese shell names.
+- 🟦 [SkyBloom-16](KerbalAdvancedDefenseReborn/Parts/Guns/SkyBloom16) — 🟡 Disable infinite ammo and hold fire. Check that all 16 tubes fire in sequence and stop when empty. Verify the ten [firework shapes](Code/SpecialRounds/README.md) in flight.
 
 ## Surface-to-Air
 
@@ -86,7 +87,7 @@ The square shows where a part or feature is available. The circle tracks its dev
 
 - 🟦AGM-65G Maverick     -🟡Flight testing
 - 🟦AGM-179 JAGM-MR      -🟡Flight testing
-- 🟦BA-11A Blue Arrow    -🟡Flight testing
+- 🟦 [BA-11A Blue Arrow](KerbalAdvancedDefenseReborn/Parts/AirToGround/BA11A) — 🟡 Check the rebuilt model on an existing craft. Inspect the dome, markings and exhaust alignment in flight.
 - 🟦Brimstone            -🟡Flight testing
 - 🟦CM-502KG             -🟡Flight testing
 - 🟦Spike LR II          -🟡Flight testing
@@ -230,6 +231,7 @@ The square shows where a part or feature is available. The circle tracks its dev
 ## Missile Launchers
 
 - 🟩B-187               -🟢Completed, feedback needed
+- 🟦 [GML Mk 7 Talos](KerbalAdvancedDefenseReborn/Parts/Turrets/Mk7_Talos) — 🟡 Test both rails with the RIM-8A and RIM-8B. Check deck clearance through the full elevation range, then fire and reload both rails.
 - 🟥ZIF-101             -🔵
 
 ## Gun | machine gun | Turret | Shells

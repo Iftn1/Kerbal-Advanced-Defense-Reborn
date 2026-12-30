@@ -22,13 +22,14 @@ namespace KAD.SpecialRounds
             nextError=Time.realtimeSinceStartup+5;
             Debug.LogError(Plugin.Tag+e);
         }
-        internal static void Spawn(Payload mask,Vector3 position,Vessel source,bool ground)
+        internal static void Spawn(Payload mask,Vector3 position,Vessel source,bool ground,Rule rule)
         {
             try
             {
                 var body=FlightGlobals.currentMainBody;
                 if(!body)return;
                 Vector3 up=(position-(Vector3)body.position).normalized;
+                if(!ground && (mask&Payload.Firework)!=0)try{FireworkBurst.Launch(position,body,up,rule);}catch(Exception ex){Report(ex);}
                 if(ground) position+=up*2.5f;
                 if((mask&Payload.Smoke)!=0)try{Smoke(position,body);}catch(Exception ex){Report(ex);}
                 if((mask&Payload.Light)!=0)try{Star.Launch(position,body,ground);}catch(Exception ex){Report(ex);}
